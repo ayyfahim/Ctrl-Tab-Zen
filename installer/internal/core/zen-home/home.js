@@ -67,6 +67,105 @@ for(const control of controls){
 }
 loadTheme();
 setInterval(refresh,1000);
+
+const links=get('links'), editor=get('editor'), address=get('siteURL'), titleField=get('siteName');
+const defaults=Array.from(links.children,a=>({name:a.textContent,url:a.href}));
+const icons=new Map(Array.from(links.children,a=>[a.hostname,a.querySelector('img').src]));
+const add=document.createElement('button');
+add.id='addSite';
+add.title='Add shortcut';
+add.setAttribute('aria-label',add.title);
+add.textContent='+';
+focusButton.before(add);
+let sites, editing, dragging;
+function siteURL(value){
+  const raw=value.trim();
+  if(!raw || /\s/.test(raw) || /^(?!https?:)[a-z][\w+.-]*:(?!\d)/i.test(raw)) throw Error();
+  const u=new URL(/^https?:\/\//i.test(raw)?raw:'https://'+raw);
+  if(!['http:','https:'].includes(u.protocol) || u.username || u.password) throw Error();
+  return u;
+}
+function editSite(index){
+  editing=index;
+  get('editTitle').textContent=index<0?'Add shortcut':'Edit shortcut';
+  get('removeSite').hidden=index<0;
+  address.value=sites[index]?.url||'';
+  address.setCustomValidity('');
+  titleField.value=sites[index]?.name||'';
+  editor.showModal();
+  address.select();
+}
+function commit(next){
+  try{localStorage.setItem('zen.home.sites',JSON.stringify(next))}
+  catch{alert('Allow local storage to save shortcuts.');return}
+  sites=next;
+  editor.close();
+  renderSites();
+}
+function renderSites(){
+  links.replaceChildren();
+  sites.forEach(({url,name},i)=>{
+    const u=new URL(url), a=document.createElement('a');
+    a.href=url;
+    a.title=name+' · Right-click to edit';
+    const tile=document.createElement('span'), img=new Image();
+    img.alt='';
+    img.draggable=false;
+    img.referrerPolicy='no-referrer';
+    img.onerror=()=>tile.replaceChildren(name[0].toUpperCase());
+    img.src=icons.get(u.hostname)||new URL('/favicon.ico',u.origin).href;
+    tile.append(img);
+    const label=document.createElement('div');
+    label.textContent=name;
+    a.append(tile,label);
+    a.oncontextmenu=e=>{e.preventDefault();editSite(i)};
+    a.onkeydown=e=>{if(e.key==='F2'){e.preventDefault();editSite(i)}};
+    a.ondragstart=e=>{dragging=i;e.dataTransfer.effectAllowed='move'};
+    a.ondragover=e=>{
+      if(dragging==null)return;
+      e.preventDefault();
+      a.classList.add('target');
+    };
+    a.ondragleave=()=>a.classList.remove('target');
+    a.ondragend=()=>{dragging=null;links.querySelectorAll('.target').forEach(el=>el.classList.remove('target'))};
+    a.ondrop=e=>{
+      e.preventDefault();
+      if(dragging==null)return;
+      const next=sites.slice();
+      next.splice(i,0,next.splice(dragging,1)[0]);
+      dragging=null;
+      commit(next);
+    };
+    links.append(a);
+  });
+}
+function loadSites(){
+  try{
+    sites=JSON.parse(read('sites')).map(({url,name})=>({url:siteURL(url).href,name:name.trim()||siteURL(url).hostname}));
+  }catch{sites=defaults}
+  renderSites();
+}
+add.onclick=()=>editSite(-1);
+address.oninput=()=>address.setCustomValidity('');
+get('cancelSite').onclick=()=>editor.close();
+get('removeSite').onclick=()=>commit(sites.filter((_,i)=>i!==editing));
+get('shortcutForm').onsubmit=e=>{
+  e.preventDefault();
+  let u;
+  try{u=siteURL(address.value)}catch{
+    address.setCustomValidity('Enter a website address such as example.com.');
+    address.reportValidity();
+    return;
+  }
+  const next=sites.slice();
+  next[editing<0?sites.length:editing]={url:u.href,name:titleField.value.trim()||u.hostname.replace(/^www\./,'')};
+  if(!get('shortcuts').checked)get('shortcuts').click();
+  commit(next);
+};
+window.addEventListener('storage',e=>{
+  if(e.key==='zen.home.sites'){editor.close();loadSites()}
+});
+loadSites();
 const search = document.querySelector('input[type=search]');
 search.form.onsubmit=e=>{
   e.preventDefault();

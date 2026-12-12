@@ -49,5 +49,17 @@
 <button class="sun">Solstice</button>
 <button class="orbit">Orbit</button>
 </nav>
+<dialog id="editor" aria-labelledby="editTitle">
+<form id="shortcutForm">
+<strong id="editTitle"></strong>
+<label>Website<input id="siteURL" required placeholder="example.com" autofocus autocomplete="off"></label>
+<label>Name<input id="siteName" maxlength="32" placeholder="Automatic"></label>
+<div id="actions">
+<button type="button" id="removeSite">Remove</button>
+<button type="button" id="cancelSite">Cancel</button>
+<button id="saveSite">Save</button>
+</div>
+</form>
+</dialog>
 <script src="home.js"></script>
 </body></html>

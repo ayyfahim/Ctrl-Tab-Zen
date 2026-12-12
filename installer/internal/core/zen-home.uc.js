@@ -11,6 +11,30 @@
   file.append("index.html");
   if (!file.exists()) return;
   const url = Services.io.newFileURI(file).spec;
+
+  // Keep the workspace backdrop live. Only own transparency on our local page.
+  const owned = new WeakSet();
+  function syncBackdrop(browser) {
+    if (browser.currentURI?.spec === url) {
+      if (!browser.hasAttribute("transparent") || owned.has(browser)) {
+        owned.add(browser);
+        browser.setAttribute("transparent", "true");
+        browser.style.setProperty("--zen-transparent-browser-background", "transparent");
+      }
+    } else if (owned.delete(browser)) {
+      browser.removeAttribute("transparent");
+      browser.style.removeProperty("--zen-transparent-browser-background");
+    }
+  }
+  const listener = {
+    onLocationChange(browser, progress) {
+      if (progress.isTopLevel) syncBackdrop(browser);
+    },
+  };
+  gBrowser.addTabsProgressListener(listener);
+  for (const browser of gBrowser.browsers) syncBackdrop(browser);
+  window.addEventListener("unload", () => gBrowser.removeTabsProgressListener(listener), { once: true });
+
   const { AboutNewTab } = ChromeUtils.importESModule("resource:///modules/AboutNewTab.sys.mjs");
   const defaults = Services.prefs.getDefaultBranch("");
   // Only change session defaults. User choices and extension overrides win.

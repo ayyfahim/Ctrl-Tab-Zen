@@ -316,7 +316,10 @@
   & .mts-panel {
     position: relative;
     padding: 12px;
-    border-radius: calc(26px * var(--mts-sq));
+    /* Gecko renders the masked rim as a circle even on Zen's superellipses.
+       Use one round corner for the glass, shadow and inherited rim. */
+    corner-shape: round;
+    border-radius: 26px;
     background:
       linear-gradient(to bottom,
         light-dark(rgb(255 255 255 / 0.32), rgb(255 255 255 / 0.05)),
@@ -1599,7 +1602,12 @@
       if (info?.documentHeight && info.documentHeight - y < height) {
         y = Math.max(0, info.documentHeight - height);
       }
-      const bitmap = await browser.drawSnapshot(0, y, width, height, canvas.width / width, "white");
+      // Transparent tabs normally show the workspace, which drawSnapshot omits.
+      const background = browser.getAttribute("transparent") === "true"
+        ? this.win.getComputedStyle(this.doc.documentElement)
+            .getPropertyValue("--zen-primary-color").trim() || (isDarkUI(this.win) ? "#202124" : "white")
+        : "white";
+      const bitmap = await browser.drawSnapshot(0, y, width, height, canvas.width / width, background);
       if (!bitmap) {
         return null;
       }
