@@ -399,3 +399,34 @@ func TestInstallDirChangeNeeded(t *testing.T) {
 		t.Fatal("uninstall keeps the loader while another script uses it")
 	}
 }
+
+func TestHomeLifecycle(t *testing.T) {
+	tg := newTarget(t)
+	chrome := filepath.Join(tg.ProfileDir, "chrome")
+	dir := filepath.Join(chrome, "zen-home")
+	index := filepath.Join(dir, "index.html")
+	script := filepath.Join(chrome, "JS", homeScript)
+	for i := 0; i < 2; i++ {
+		if err := Install(assets(), tg, PartAll, nil); err != nil {
+			t.Fatal(err)
+		}
+		if !fileExists(index) || !fileExists(script) {
+			t.Fatal("missing Zen Home")
+		}
+	}
+	custom := filepath.Join(dir, "custom.css")
+	mustWrite(t, custom, "mine")
+	if err := Uninstall(tg, PartAll, nil); err != nil {
+		t.Fatal(err)
+	}
+	if fileExists(index) || fileExists(script) || read(t, custom) != "mine" {
+		t.Fatal("incorrect cleanup")
+	}
+	mustWrite(t, index, "existing")
+	if err := syncHome(chrome, false, nil); err == nil {
+		t.Fatal("unexpected takeover")
+	}
+	if err := syncHome(chrome, true, nil); err != nil || read(t, index) != "existing" {
+		t.Fatal("removed unrelated homepage")
+	}
+}

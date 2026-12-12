@@ -25,7 +25,7 @@ var embedded embed.FS
 
 var version = "dev"
 
-const title = "Zen Mac Tab Switcher"
+const title = "Zen Mac Tab Switcher + Zen Home"
 
 // Exit codes (also used by the elevated helper process).
 const (
@@ -174,7 +174,7 @@ func run(args []string) int {
 			}
 		default:
 			if !confirm("Install " + title + "?\n\n" + info +
-				"\nThis adds a macOS-style Ctrl+Tab switcher to Zen.") {
+				"\nThis adds a macOS-style Ctrl+Tab switcher and a customizable home and new tab page to Zen.") {
 				return canceled()
 			}
 		}
@@ -215,7 +215,7 @@ func run(args []string) int {
 		return finish(opts, err, "")
 	}
 
-	done := "Installed.\n\nStart Zen, hold Ctrl and press Tab."
+	done := "Installed.\n\nOpen a new tab for Zen Home. Hold Ctrl and press Tab to switch tabs."
 	if uninstall {
 		done = "Uninstalled.\n\nZen's normal Ctrl+Tab is back."
 	} else if updateHint != "" {

@@ -180,6 +180,9 @@ func installProfile(assets fs.FS, t Target, log Logger) error {
 			}
 		}
 	}
+	if err := syncHome(chrome, false, log); err != nil {
+		return err
+	}
 	if err := copyAsset(assets, ScriptName, filepath.Join(chrome, "JS", ScriptName), log); err != nil {
 		return err
 	}
@@ -213,6 +216,9 @@ func ClearStartupCache(t Target, log Logger) error {
 func Uninstall(t Target, part Part, log Logger) error {
 	if part.profile() && t.ProfileDir != "" {
 		chrome := filepath.Join(t.ProfileDir, "chrome")
+		if err := syncHome(chrome, true, log); err != nil {
+			return err
+		}
 		if err := removeFile(filepath.Join(chrome, "JS", ScriptName), log); err != nil {
 			return err
 		}
@@ -270,7 +276,7 @@ func loaderStillUsed(chrome string) bool {
 		entries, _ := os.ReadDir(filepath.Join(chrome, sub))
 		for _, e := range entries {
 			n := strings.ToLower(e.Name())
-			if n == ScriptName {
+			if n == ScriptName || n == homeScript {
 				continue // ours doesn't count as "someone else needs the loader"
 			}
 			if strings.HasSuffix(n, ".uc.js") || strings.HasSuffix(n, ".uc.mjs") ||
@@ -497,7 +503,7 @@ func copyAsset(assets fs.FS, name, dst string, log Logger) error {
 
 // isOurs reports assets we ship (so replacing an older copy needs no backup).
 func isOurs(name string) bool {
-	return name == ScriptName || strings.HasPrefix(name, "fx/utils/")
+	return name == ScriptName || name == homeScript || strings.HasPrefix(name, "zen-home/") || strings.HasPrefix(name, "fx/utils/")
 }
 
 // isLoaderFile reports whether old is already an fx-autoconfig program file

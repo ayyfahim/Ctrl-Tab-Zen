@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f5cfa9"/><stop offset=".55" stop-color="#ffe4b8"/><stop offset="1" stop-color="#f48b58"/></linearGradient>
+<linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ff7445"/><stop offset="1" stop-color="#ed4932"/></linearGradient>
+<filter id="noise"><feTurbulence type="fractalNoise" baseFrequency=".63" numOctaves="3" stitchTiles="stitch"/></filter>
+<path id="bird" d="M0 0q11 -1 18 6Q26 -6 39 -6Q25 -1 19 10Q12 4 0 0" fill="#543330"/>
+</defs>
+<path fill="url(#sky)" d="M0 0h1600v1000H0z"/>
+<circle cx="800" cy="309" r="206" fill="url(#sun)"/>
+<use href="#bird" x="475" y="258"/><use href="#bird" transform="translate(523 226) scale(.69)"/><use href="#bird" transform="translate(442 221) scale(.5)"/>
+<path fill="#efac77" d="M0 364L256 480 340 478 507 545 799 573 940 498 1033 490 1254 394 1340 402 1600 290V1000H0"/>
+<path fill="#e48b60" d="M0 330Q100 363 268 467T607 568Q877 634 1060 565L1400 427 1600 401V1000H0"/>
+<path fill="#c75d43" d="M0 410Q117 489 245 512T605 658Q807 730 1073 586T1600 483V1000H0"/>
+<path fill="#9c4239" d="M0 596Q194 557 472 669T950 715Q1204 668 1350 593T1600 526V1000H0"/>
+<path fill="#632e36" d="M0 644Q240 671 421 773T939 799Q1220 696 1600 641V1000H0"/>
+<path fill="#361f31" d="M0 754Q371 772 647 903Q980 805 1142 799T1600 690V1000H0"/>
+<path fill="#231a28" d="M0 822Q120 796 447 898T1192 893L1600 761V1000H0"/>
+<path filter="url(#noise)" opacity=".14" d="M0 0h1600v1000H0z"/>
+</svg>

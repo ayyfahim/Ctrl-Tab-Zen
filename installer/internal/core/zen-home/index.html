@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zen Home</title>
+<link rel="stylesheet" href="home.css">
+<body class="lake">
+<header>
+<svg width="35" height="35" viewBox="-20 -20 40 40" fill="none" stroke="currentColor" stroke-width="2.3" aria-label="Zen"><circle r="18"/><circle r="13"/><circle r="8"/></svg>
+<button id="focus" title="Start a 25-minute focus timer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="13" r="8.5"/><path d="M12 13l3-4M10 1h4"/></svg><b>Focus</b></button>
+<button id="settings" aria-label="Customize" title="Customize" popovertarget="options"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg></button>
+</header>
+<div popover id="options">
+<strong>Customize</strong>
+<label>24-hour clock <input type="checkbox" id="military"></label>
+<label>Show shortcuts <input type="checkbox" id="shortcuts" checked></label>
+<label>Show theme picker <input type="checkbox" id="picker" checked></label>
+<label>Name <input id="person" value="" placeholder="Your name" maxlength="22"></label>
+</div>
+<main>
+<section>
+<div id="day"></div>
+<div id="dial"><i></i><i></i><i></i></div>
+<div id="date"></div>
+<div id="time"></div>
+<div id="greeting"></div>
+</section>
+<article>
+<form role="search">
+<img width="21" src="google-icon.svg" alt="Google">
+<input type="search" aria-label="Search or enter address" placeholder="Search or enter address" autocomplete="off" required>
+<button aria-label="Go"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+</form>
+<div id="links">
+<a href="https://mail.google.com"><span><img src="google-gmail.svg" alt=""></span>Gmail</a>
+<a href="https://github.com"><span><img src="github-icon.svg" alt=""></span>GitHub</a>
+<a href="https://youtube.com"><span><img src="youtube-icon.svg" alt=""></span>YouTube</a>
+<a href="https://notion.so"><span><img src="notion.svg" alt=""></span>Notion</a>
+<a href="https://figma.com"><span><img src="figma.svg" alt=""></span>Figma</a>
+<a href="https://open.spotify.com"><span><img src="spotify-icon.svg" alt=""></span>Spotify</a>
+</div>
+</article>
+</main>
+<nav aria-label="Homepage design">
+<button class="lake">Alpine</button>
+<button class="sage">Meadow</button>
+<button class="night">Midnight</button>
+<button class="cove">Cove</button>
+<button class="sun">Solstice</button>
+<button class="orbit">Orbit</button>
+</nav>
+<script src="home.js"></script>
+</body></html>

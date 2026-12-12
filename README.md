@@ -8,6 +8,16 @@ A macOS Cmd+Tab–style Ctrl+Tab switcher for [Zen Browser](https://zen-browser.
 | --- | --- |
 | ![Light](screenshots/light.png) | ![Dark](screenshots/dark.png) |
 
+## Zen Home
+
+![Alpine, Meadow, Midnight, Cove, Solstice and Orbit](screenshots/zen-home.jpg)
+
+The installer built from this checkout includes a local homepage and new tab page. Existing releases may only include the switcher. To preview Zen Home without installing, open [index.html](installer/internal/core/zen-home/index.html) from a downloaded checkout in your browser.
+
+Choose a theme at the bottom and use the sliders at the top right to hide the picker, customize the greeting, hide shortcuts or use 24-hour time. Press **/** to search with Google or type a URL. **Focus** starts a 25-minute countdown. Click again to stop it. Preferences and the countdown use local storage.
+
+The loader sets session defaults and respects saved homepage preferences and existing new tab overrides. If Ctrl+T opens the floating URL bar, set `zen.urlbar.replace-newtab` to false in about:config. To keep only the switcher, set the boolean `zen.mac-tab-switcher.home.enabled` to false and restart Zen. Installing the bare switcher userscript alone also leaves Home unchanged.
+
 ## What it does
 
 - Hold **Ctrl** and tap **Tab**. A frosted-glass panel appears in the middle of the window with live previews of your tabs, most recently used first. Each preview has a favicon badge, and the highlighted tab shows its title and site.
