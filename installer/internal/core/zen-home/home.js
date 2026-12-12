@@ -71,6 +71,9 @@ setInterval(refresh,1000);
 const links=get('links'), editor=get('editor'), address=get('siteURL'), titleField=get('siteName');
 const defaults=Array.from(links.children,a=>({name:a.textContent,url:a.href}));
 const icons=new Map(Array.from(links.children,a=>[a.hostname,a.querySelector('img').src]));
+icons.set('facebook.com','facebook.svg');
+icons.set('twitter.com','x.svg');
+icons.set('x.com','x.svg');
 const add=document.createElement('button');
 add.id='addSite';
 add.title='Add shortcut';
@@ -112,9 +115,19 @@ function renderSites(){
     img.alt='';
     img.draggable=false;
     img.referrerPolicy='no-referrer';
-    img.onerror=()=>tile.replaceChildren(name[0].toUpperCase());
-    img.src=icons.get(u.hostname)||new URL('/favicon.ico',u.origin).href;
-    tile.append(img);
+    const local=icons.get(u.hostname.replace(/^(www|m|mobile)\./,''));
+    tile.textContent=name[0].toUpperCase();
+    img.onload=()=>tile.replaceChildren(img);
+    if(local) img.src=local;
+    else {
+      // Never hold up browser startup waiting for a custom site's server.
+      const loadIcon=()=>{
+        if(tile.isConnected) img.src=new URL('/favicon.ico',u.origin).href;
+      };
+      if(document.readyState==='complete') loadAfterRender();
+      else window.addEventListener('load',loadAfterRender,{once:true});
+      function loadAfterRender(){setTimeout(loadIcon,0)}
+    }
     const label=document.createElement('div');
     label.textContent=name;
     a.append(tile,label);
